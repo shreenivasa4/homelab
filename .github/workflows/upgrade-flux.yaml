@@ -1,14 +1,11 @@
 name: upgrade-flux
-
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 * * * *"
-
 permissions:
   contents: write
   pull-requests: write
-
 jobs:
   components:
     runs-on: ubuntu-latest
@@ -29,5 +26,5 @@ jobs:
           branch: upgrade-flux
           commit-message: Upgrade to ${{ steps.upgrade.outputs.flux_version }}
           title: Upgrade to ${{ steps.upgrade.outputs.flux_version }}
-          body: |
+          body: |-
             ${{ steps.upgrade.outputs.flux_version }}

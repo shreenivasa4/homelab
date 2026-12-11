@@ -35,10 +35,10 @@ spec:
           nginx.ingress.kubernetes.io/backend-protocol: HTTP
           nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
         ingressClassName: "nginx"
-        hosts: 
-        - alertmanager.hariharanep4.space
+        hosts:
+          - alertmanager.hariharanep4.space
         paths:
-        - /
+          - /
     grafana:
       sidecar:
         dashboards:
@@ -53,7 +53,7 @@ spec:
           nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
         ingressClassName: "nginx"
         hosts:
-        - grafana.hariharanep4.space
+          - grafana.hariharanep4.space
         path: /
     prometheus:
       prometheusSpec:
@@ -75,6 +75,6 @@ spec:
           nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
         ingressClassName: "nginx"
         hosts:
-        - prometheus.hariharanep4.space
+          - prometheus.hariharanep4.space
         paths:
-        - /
+          - /
