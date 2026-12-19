@@ -34,6 +34,20 @@
                 "TFE_ADDRESS=${input:tfe_address}",
                 "hashicorp/terraform-mcp-server:1.5.0"
             ]
+        },
+        "flux-schema-catalog": {
+            "type": "http",
+            "url": "https://schemas.fluxoperator.dev/mcp"
+        },
+        "flux-operator-mcp": {
+            "type": "stdio",
+            "command": "flux-operator-mcp",
+            "args": [
+                "serve"
+            ],
+            "env": {
+                "KUBECONFIG": "${env:HOME}/.kube/config"
+            }
         }
     },
     "inputs": [
