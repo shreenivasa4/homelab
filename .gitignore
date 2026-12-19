@@ -1,5 +1,3 @@
-# VS Code settings
-.vscode
 # Vagrant files
 vagrant/.vagrant/*
 # Snyk Security Extension - AI Rules (auto-generated)

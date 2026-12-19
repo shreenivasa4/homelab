@@ -1,0 +1,65 @@
+{
+    "servers": {
+        "kubernetes": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "kubernetes-mcp-server@latest"
+            ]
+        },
+        "argocd-mcp-stdio": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "argocd-mcp@latest",
+                "stdio"
+            ],
+            "env": {
+                "ARGOCD_BASE_URL": "${input:argocd_url}",
+                "ARGOCD_API_TOKEN": "${input:argocd_api_token}"
+            }
+        },
+        "terraform": {
+            "type": "stdio",
+            "command": "docker",
+            "args": [
+                "run",
+                "-i",
+                "--rm",
+                "-e",
+                "TFE_TOKEN=${input:tfe_token}",
+                "-e",
+                "TFE_ADDRESS=${input:tfe_address}",
+                "hashicorp/terraform-mcp-server:1.5.0"
+            ]
+        }
+    },
+    "inputs": [
+        {
+            "type": "promptString",
+            "id": "argocd_url",
+            "description": "ArgoCD URL",
+            "password": false
+        },
+        {
+            "type": "promptString",
+            "id": "argocd_api_token",
+            "description": "ArgoCD API Token",
+            "password": true
+        },
+        {
+            "type": "promptString",
+            "id": "tfe_token",
+            "description": "Terraform API Token",
+            "password": true
+        },
+        {
+            "type": "promptString",
+            "id": "tfe_address",
+            "description": "Terraform Address",
+            "password": false
+        }
+    ]
+}
